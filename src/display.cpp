@@ -39,7 +39,7 @@ Display::Display(uint8_t segments[S], bool common_cathode)
     }
 }
 
-void Display::print(uint8_t number){
+void Display::print(const short number){
 
     static const uint8_t N0[6] = {__a, __b, __c, __d, __e, __f};
     static const uint8_t N1[2] = {__b, __c};
