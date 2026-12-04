@@ -1,14 +1,7 @@
 #include <display.h>
         
-Display::Display(uint16_t a, uint16_t b, uint16_t c, uint16_t d, uint16_t e, uint16_t f, uint16_t g, bool common_cathode){
-    __a = a;
-    __b = b;
-    __c = c;
-    __d = d;
-    __e = e;
-    __f = f;
-    __g = g;
-    __common_cathode = common_cathode;
+Display::Display(uint8_t a, uint8_t b, uint8_t c, uint8_t d, uint8_t e, uint8_t f, uint8_t g, bool common_cathode)
+    : __a(a), __b(b), __c(c), __d(d), __e(e), __f(f), __g(g), __common_cathode(common_cathode){
 
     if (__common_cathode){
         __state_on = HIGH;
@@ -18,7 +11,7 @@ Display::Display(uint16_t a, uint16_t b, uint16_t c, uint16_t d, uint16_t e, uin
         __state_off = HIGH;
     }
 
-    const uint16_t seg_aux[S] = {__a, __b, __c, __d, __e, __f, __g};
+    const uint8_t seg_aux[S] = {__a, __b, __c, __d, __e, __f, __g};
     for(int i = 0; i < S; i++){
         __segments[i] = seg_aux[i];
         pinMode(__segments[i], OUTPUT);
@@ -26,17 +19,11 @@ Display::Display(uint16_t a, uint16_t b, uint16_t c, uint16_t d, uint16_t e, uin
 
 }
 
-Display::Display(uint16_t segments[S], bool common_cathode){
-    
-    __a = segments[0];
-    __b = segments[1];
-    __c = segments[2];
-    __d = segments[3];
-    __e = segments[4];
-    __f = segments[5];
-    __g = segments[6];
-
-    const uint16_t seg_aux[S] = {__a, __b, __c, __d, __e, __f, __g};
+Display::Display(uint8_t segments[S], bool common_cathode)
+    : __a(segments[0]), __b(segments[1]), __c(segments[2]), __d(segments[3]), __e(segments[4]),
+    __f(__segments[5]), __g(segments[6]), __common_cathode(common_cathode){
+   
+    const uint8_t seg_aux[S] = {__a, __b, __c, __d, __e, __f, __g};
     for(int i = 0; i < S; i++){
         __segments[i] = seg_aux[i];
         pinMode(__segments[i], OUTPUT);
@@ -52,18 +39,18 @@ Display::Display(uint16_t segments[S], bool common_cathode){
     }
 }
 
-void Display::print(uint16_t number){
+void Display::print(uint8_t number){
 
-    const uint16_t N0[6] = {__a, __b, __c, __d, __e, __f};
-    const uint16_t N1[2] = {__b, __c};
-    const uint16_t N2[5] = {__a, __b, __d, __e, __g};
-    const uint16_t N3[5] = {__a, __b, __c, __d, __g};
-    const uint16_t N4[4] = {__b, __c, __f, __g};
-    const uint16_t N5[5] = {__a, __c, __d, __f, __g};
-    const uint16_t N6[6] = {__a, __c, __d, __e, __f, __g};
-    const uint16_t N7[3] = {__a, __b, __c};
-    const uint16_t N8[7] = {__a, __b, __c, __d, __e, __f, __g};
-    const uint16_t N9[5] = {__a, __b, __c, __f, __g};
+    static const uint8_t N0[6] = {__a, __b, __c, __d, __e, __f};
+    static const uint8_t N1[2] = {__b, __c};
+    static const uint8_t N2[5] = {__a, __b, __d, __e, __g};
+    static const uint8_t N3[5] = {__a, __b, __c, __d, __g};
+    static const uint8_t N4[4] = {__b, __c, __f, __g};
+    static const uint8_t N5[5] = {__a, __c, __d, __f, __g};
+    static const uint8_t N6[6] = {__a, __c, __d, __e, __f, __g};
+    static const uint8_t N7[3] = {__a, __b, __c};
+    static const uint8_t N8[7] = {__a, __b, __c, __d, __e, __f, __g};
+    static const uint8_t N9[5] = {__a, __b, __c, __f, __g};
     
     const PairN NUMBERS[PairsN] = {
         {0, N0, sizeof(N0) / sizeof(N0[0])},
@@ -78,7 +65,7 @@ void Display::print(uint16_t number){
         {9, N9, sizeof(N9) / sizeof(N9[0])}
     };
 
-    for (uint16_t i = 0; i < S; i++){
+    for (uint8_t i = 0; i < S; i++){
         bool on = false;
         for (int j = 0; j < PairsN; j++){
             if (NUMBERS[j].n == number){
@@ -91,27 +78,27 @@ void Display::print(uint16_t number){
 }
 
 void Display::print(const char* string, unsigned long ms){
-    const uint16_t L_A[] = {__a, __b, __c, __e, __f, __g};
-    const uint16_t L_b[] = {__c, __d, __e, __f, __g};
-    const uint16_t L_C[] = {__a, __d, __e, __f};
-    const uint16_t L_c[] = {__d, __e, __g};
-    const uint16_t L_d[] = {__b, __c, __d, __e, __g};
-    const uint16_t L_E[] = {__a, __d, __e, __f, __g};
-    const uint16_t L_F[] = {__a, __e, __f, __g};
-    const uint16_t L_g[] = {__a, __b, __c, __d, __f, __g};
-    const uint16_t L_H[] = {__b, __c, __e, __f, __g};
-    const uint16_t L_h[] = {__c, __e, __f, __g};
-    const uint16_t L_I[] = {__e, __f};
-    const uint16_t L_i[] = {__e};
-    const uint16_t L_j[] = {__c, __d};
-    const uint16_t L_J[] = {__b, __c, __d};
-    const uint16_t L_L[] = {__d, __e, __f};
-    const uint16_t L_o[] = {__c, __d, __e, __g};
-    const uint16_t L_P[] = {__a, __b, __e, __f, __g};
-    const uint16_t L_r[] = {__e, __f, __g};
-    const uint16_t L_S[] = {__a, __c, __d, __f, __g};
-    const uint16_t L_U[] = {__b, __c, __d, __e, __f};
-    const uint16_t L_u[] = {__c, __d, __e};
+    static const uint8_t L_A[] = {__a, __b, __c, __e, __f, __g};
+    static const uint8_t L_b[] = {__c, __d, __e, __f, __g};
+    static const uint8_t L_C[] = {__a, __d, __e, __f};
+    static const uint8_t L_c[] = {__d, __e, __g};
+    static const uint8_t L_d[] = {__b, __c, __d, __e, __g};
+    static const uint8_t L_E[] = {__a, __d, __e, __f, __g};
+    static const uint8_t L_F[] = {__a, __e, __f, __g};
+    static const uint8_t L_g[] = {__a, __b, __c, __d, __f, __g};
+    static const uint8_t L_H[] = {__b, __c, __e, __f, __g};
+    static const uint8_t L_h[] = {__c, __e, __f, __g};
+    static const uint8_t L_I[] = {__e, __f};
+    static const uint8_t L_i[] = {__e};
+    static const uint8_t L_j[] = {__c, __d};
+    static const uint8_t L_J[] = {__b, __c, __d};
+    static const uint8_t L_L[] = {__d, __e, __f};
+    static const uint8_t L_o[] = {__c, __d, __e, __g};
+    static const uint8_t L_P[] = {__a, __b, __e, __f, __g};
+    static const uint8_t L_r[] = {__e, __f, __g};
+    static const uint8_t L_S[] = {__a, __c, __d, __f, __g};
+    static const uint8_t L_U[] = {__b, __c, __d, __e, __f};
+    static const uint8_t L_u[] = {__c, __d, __e};
 
     const PairC LETTERS[PairsC] = {
         {'A', L_A, sizeof(L_A) / sizeof(L_A[0])},
@@ -151,8 +138,8 @@ void Display::print(const char* string, unsigned long ms){
     while (string[i] != '\0') {
         if (string[i] == ' ') {
             low();
-            delay(ms);
         }else{
+
             bool found = false;
             const PairC* letter = nullptr;
     
@@ -166,7 +153,7 @@ void Display::print(const char* string, unsigned long ms){
             }
     
             // Encender segmentos
-            for (uint16_t i = 0; i < S; i++) {
+            for (uint8_t i = 0; i < S; i++) {
                 bool on = false;
                 if (found) {
                     on = __segment_in(__segments[i], letter->Cc, letter->size);
@@ -182,29 +169,29 @@ void Display::print(const char* string, unsigned long ms){
     }
 }
 
-void Display::print(char character){
-    const uint16_t L_A[] = {__a, __b, __c, __e, __f, __g};
-    const uint16_t L_b[] = {__c, __d, __e, __f, __g};
-    const uint16_t L_C[] = {__a, __d, __e, __f};
-    const uint16_t L_c[] = {__d, __e, __g};
-    const uint16_t L_d[] = {__b, __c, __d, __e, __g};
-    const uint16_t L_E[] = {__a, __d, __e, __f, __g};
-    const uint16_t L_F[] = {__a, __e, __f, __g};
-    const uint16_t L_g[] = {__a, __b, __c, __d, __f, __g};
-    const uint16_t L_H[] = {__b, __c, __e, __f, __g};
-    const uint16_t L_h[] = {__c, __e, __f, __g};
-    const uint16_t L_I[] = {__e, __f};
-    const uint16_t L_i[] = {__e};
-    const uint16_t L_J[] = {__b, __c, __d};
-    const uint16_t L_j[] = {__c, __d};
-    const uint16_t L_L[] = {__d, __e, __f};
-    const uint16_t L_o[] = {__c, __d, __e, __g};
-    const uint16_t L_P[] = {__a, __b, __e, __f, __g};
-    const uint16_t L_r[] = {__e, __f, __g};
-    const uint16_t L_S[] = {__a, __c, __d, __f, __g};
-    const uint16_t L_U[] = {__b, __c, __d, __e, __f};
-    const uint16_t L_u[] = {__c, __d, __e};
-     
+void Display::print(const char character){
+    static const uint8_t L_A[] = {__a, __b, __c, __e, __f, __g};
+    static const uint8_t L_b[] = {__c, __d, __e, __f, __g};
+    static const uint8_t L_C[] = {__a, __d, __e, __f};
+    static const uint8_t L_c[] = {__d, __e, __g};
+    static const uint8_t L_d[] = {__b, __c, __d, __e, __g};
+    static const uint8_t L_E[] = {__a, __d, __e, __f, __g};
+    static const uint8_t L_F[] = {__a, __e, __f, __g};
+    static const uint8_t L_g[] = {__a, __b, __c, __d, __f, __g};
+    static const uint8_t L_H[] = {__b, __c, __e, __f, __g};
+    static const uint8_t L_h[] = {__c, __e, __f, __g};
+    static const uint8_t L_I[] = {__e, __f};
+    static const uint8_t L_i[] = {__e};
+    static const uint8_t L_J[] = {__b, __c, __d};
+    static const uint8_t L_j[] = {__c, __d};
+    static const uint8_t L_L[] = {__d, __e, __f};
+    static const uint8_t L_o[] = {__c, __d, __e, __g};
+    static const uint8_t L_P[] = {__a, __b, __e, __f, __g};
+    static const uint8_t L_r[] = {__e, __f, __g};
+    static const uint8_t L_S[] = {__a, __c, __d, __f, __g};
+    static const uint8_t L_U[] = {__b, __c, __d, __e, __f};
+    static const uint8_t L_u[] = {__c, __d, __e};
+    
     const PairC LETTERS[PairsC] = {
         {'A', L_A, sizeof(L_A) / sizeof(L_A[0])},
         {'a', L_A, sizeof(L_A) / sizeof(L_A[0])},
@@ -244,7 +231,7 @@ void Display::print(char character){
     const PairC* letter = nullptr;
 
     // Buscar letra
-    for (int j = 0; j < PairsC; j++) {
+    for (short j = 0; j < PairsC; j++) {
         if (character == LETTERS[j].c) {
             letter = &LETTERS[j];
             found = true;
@@ -253,7 +240,7 @@ void Display::print(char character){
     }
 
     // Encender segmentos
-    for (uint16_t i = 0; i < S; i++) {
+    for (uint8_t i = 0; i < S; i++) {
         bool on = false;
         if (found) {
             on = __segment_in(__segments[i], letter->Cc, letter->size);
@@ -264,19 +251,20 @@ void Display::print(char character){
         digitalWrite(__segments[i], on ? __state_on : __state_off);
     }
 }
+
 void Display::high(void){
-    for (uint16_t s = 0; s < S; s++){
+    for (uint8_t s = 0; s < S; s++){
         digitalWrite(__segments[s], __state_on);
     }
 }
 
 void Display::low(void){
-    for (uint16_t s = 0; s < S; s++){
+    for (uint8_t s = 0; s < S; s++){
         digitalWrite(__segments[s], __state_off);
     }
 }
 
-bool Display::__segment_in(uint16_t s, const uint16_t *N, uint16_t size){
+bool Display::__segment_in(uint8_t s, const uint8_t *N, uint8_t size){
     bool segment_in = false;
     for(uint16_t i = 0; i < size; i++){
         if (s == N[i]){
