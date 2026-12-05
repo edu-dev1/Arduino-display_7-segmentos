@@ -21,7 +21,7 @@ Display::Display(uint8_t a, uint8_t b, uint8_t c, uint8_t d, uint8_t e, uint8_t 
 
 Display::Display(uint8_t segments[S], bool common_cathode)
     : __a(segments[0]), __b(segments[1]), __c(segments[2]), __d(segments[3]), __e(segments[4]),
-    __f(__segments[5]), __g(segments[6]), __common_cathode(common_cathode){
+    __f(segments[5]), __g(segments[6]), __common_cathode(common_cathode){
    
     const uint8_t seg_aux[S] = {__a, __b, __c, __d, __e, __f, __g};
     for(int i = 0; i < S; i++){
@@ -39,7 +39,7 @@ Display::Display(uint8_t segments[S], bool common_cathode)
     }
 }
 
-void Display::print(const short number){
+void Display::display(const int number){
 
     static const uint8_t N0[6] = {__a, __b, __c, __d, __e, __f};
     static const uint8_t N1[2] = {__b, __c};
@@ -52,7 +52,7 @@ void Display::print(const short number){
     static const uint8_t N8[7] = {__a, __b, __c, __d, __e, __f, __g};
     static const uint8_t N9[5] = {__a, __b, __c, __f, __g};
     
-    const PairN NUMBERS[PairsN] = {
+    static const PairN NUMBERS[PairsN] = {
         {0, N0, sizeof(N0) / sizeof(N0[0])},
         {1, N1, sizeof(N1) / sizeof(N1[0])},
         {2, N2, sizeof(N2) / sizeof(N2[0])},
@@ -77,7 +77,7 @@ void Display::print(const short number){
     }
 }
 
-void Display::print(const char* string, unsigned long ms){
+void Display::display(const char* string, unsigned long ms){
     static const uint8_t L_A[] = {__a, __b, __c, __e, __f, __g};
     static const uint8_t L_b[] = {__c, __d, __e, __f, __g};
     static const uint8_t L_C[] = {__a, __d, __e, __f};
@@ -100,7 +100,7 @@ void Display::print(const char* string, unsigned long ms){
     static const uint8_t L_U[] = {__b, __c, __d, __e, __f};
     static const uint8_t L_u[] = {__c, __d, __e};
 
-    const PairC LETTERS[PairsC] = {
+    static const PairC LETTERS[PairsC] = {
         {'A', L_A, sizeof(L_A) / sizeof(L_A[0])},
         {'a', L_A, sizeof(L_A) / sizeof(L_A[0])},
         {'B', L_b, sizeof(L_b) / sizeof(L_b[0])},
@@ -169,7 +169,7 @@ void Display::print(const char* string, unsigned long ms){
     }
 }
 
-void Display::print(const char character){
+void Display::display(const char character){
     static const uint8_t L_A[] = {__a, __b, __c, __e, __f, __g};
     static const uint8_t L_b[] = {__c, __d, __e, __f, __g};
     static const uint8_t L_C[] = {__a, __d, __e, __f};
@@ -192,7 +192,7 @@ void Display::print(const char character){
     static const uint8_t L_U[] = {__b, __c, __d, __e, __f};
     static const uint8_t L_u[] = {__c, __d, __e};
     
-    const PairC LETTERS[PairsC] = {
+    static const PairC LETTERS[PairsC] = {
         {'A', L_A, sizeof(L_A) / sizeof(L_A[0])},
         {'a', L_A, sizeof(L_A) / sizeof(L_A[0])},
         {'B', L_b, sizeof(L_b) / sizeof(L_b[0])},
@@ -250,6 +250,32 @@ void Display::print(const char character){
         }
         digitalWrite(__segments[i], on ? __state_on : __state_off);
     }
+}
+
+void Display::display(const char* binary){
+    static const Binary2Decimal bin2dec[Bin2Dec] = {
+        {"0000", 0}, {"0001", 1}, {"0010", 2}, {"0011", 3}, {"0100", 4}, {"0101", 5},
+        {"0110", 6}, {"0111", 7}, {"1000", 8}, {"1001", 9}, {"1010", 'A'}, {"1011", 'B'},
+        {"1100", 'C'}, {"1101", 'D'}, {"1110", 'E'}, {"1111", 'F'}
+    };
+
+    short number;
+    char letter;
+    bool is_number = false;
+    for(short i = 0; i < Bin2Dec; i++){
+        if(bin2dec[i].binary == binary){
+            if(bin2dec[i].decimal <= 9){
+                is_number = true;
+                number = bin2dec[i].decimal;
+            }else{
+                letter = bin2dec[i].decimal;
+            }
+            break;
+        }
+    }
+
+    is_number ? display(number) : display(letter);
+
 }
 
 void Display::high(void){
