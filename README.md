@@ -10,33 +10,43 @@ A simple Arduino library for 7-segments Display.
 #include <Arduino.h>
 #include <display.h>
 
-uint16_t segs[7] = {2, 3, 4, 5, 6, 7, 8};
+uint8_t segs[7] = {2, 3, 4, 5, 6, 7, 8};
 bool is_common_cathode = true;
 Display my_display(segs, is_common_cathode);
 
-void setup() {
-  Serial.begin(9600);
-  Serial.println("Arduino listo");
-}
+const char* binarys[] = {"0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111",
+                         "1000", "1001", "1010", "1011", "1100", "1101", "1110", "1111"};
+
+void setup() {}
 
 void loop() {
-  /*Turn on*/
-  my_display.high();
-  delay(500);
-  /*Displaying numbers*/
-  for (int i = 0; i < 10; i++){
-    my_display.print(i);
-    Serial.println(i);
-    delay(500);
-  }
-  /*Displaying a character*/
-  my_display.print('E');
-  delay(500);
-  /*Displaying a string*/
-  my_display.print("Seven Segments Display", 500);
-  delay(500);
-  /*Turn off*/
-  my_display.low();
-  delay(500);
+
+    /* DISPLAYING BINARY NUMBERS (4 BITS ONLY) */
+    for(short b = 0; b < 16; b++){
+        my_display.display(binarys[b]);
+        delay(500);
+    }
+
+    /* DISPLAYING ALL AVAILABLE UPPERCASE LETTERS */
+    for(char c = 'A'; c <= 'Z'; c++){
+        my_display.display(c);
+        delay(500);
+    }
+
+    /* DISPLAYING ALL AVAILABLE LOWERCASE LETTERS */
+    for(char c = 'a'; c <= 'z'; c++){
+        my_display.display(c);
+        delay(500);
+    }
+
+    /* DISPLAYING THE NUMBERS 0 TO 9 */
+    for(short n = 0; n <= 9; n++){
+        my_display.display(n);
+        delay(500);
+    }
+
+    /* DISPLAYING THE CHARACTERS OF "Eduardo", WITH A 500-MILLISECOND DELAY BETWEEN EACH CHARACTER */
+    my_display.display("Eduardo", 500);
+    
 }
 ```
