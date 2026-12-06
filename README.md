@@ -59,3 +59,5 @@ void loop() {
     delay(500);
 }
 ```
+## Conections
+![7-segments Display](media/display.jpg)   
