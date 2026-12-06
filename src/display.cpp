@@ -17,7 +17,7 @@ Display::Display(uint8_t a, uint8_t b, uint8_t c, uint8_t d, uint8_t e, uint8_t 
         pinMode(__segments[i], OUTPUT);
     }
     /* Assign array char to segment  struct */
-    for(int c = 'a', i = 0; c <= 'g'; c++, i++){
+    for(short c = 'a', i = 0; c <= 'g'; c++, i++){
         char2seg[i].ch_segment = c;
         char2seg[i].segment = __segments[i];
     }
@@ -236,13 +236,13 @@ void Display::on(void){
 }
 
 void Display::on(const char segment){
-    uint8_t seg;
     bool found = false;
+    uint8_t seg;
 
     for(short i = 0; i < S; i++){
         if(char2seg[i].ch_segment == segment){
-            seg = char2seg[i].segment;
             found = true;
+            seg = char2seg[i].segment;
             break;
         }
     }
@@ -257,13 +257,13 @@ void Display::off(void){
 }
 
 void Display::off(const char segment){
-    uint8_t seg;
     bool found = false;
+    uint8_t seg;
 
     for(short i = 0; i < S; i++){
         if(char2seg[i].ch_segment == segment){
-            seg = char2seg[i].segment;
             found = true;
+            seg = char2seg[i].segment;
             break;
         }
     }
