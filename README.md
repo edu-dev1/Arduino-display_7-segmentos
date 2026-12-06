@@ -1,11 +1,11 @@
 # Arduino-display_7-segmentos
 A simple Arduino library for 7-segments Display.
 
-## Features
+## Features:
 - Easy to use.
 - Compatible with Arduino.
 
-## Example of usage
+## Example of usage:
 ```c++
 #include <Arduino.h>
 #include <display.h>
@@ -47,8 +47,9 @@ void loop() {
 
     /* DISPLAYING THE CHARACTERS OF "Eduardo", WITH A 500-MILLISECOND DELAY BETWEEN EACH CHARACTER */
     my_display.display("Eduardo", 500);
+    my_display.off();
 
-    /* DISPLAYING A RAY */
+    /* DISPLAYING A BOLT */
     my_display.on('f');
     my_display.on('c');
     my_display.on('g');
@@ -59,5 +60,34 @@ void loop() {
     delay(500);
 }
 ```
+## Another example
+```C++
+#include <Arduino.h>
+#include <display.h>
+
+uint8_t segs[7] = {2, 3, 4, 5, 6, 7, 8};
+bool is_common_cathode = true;
+Display my_display(segs, is_common_cathode);
+
+void setup() {}
+
+void loop() {
+    my_display.display("Eduardo", 500);
+    my_display.off();
+
+    my_display.on('f');
+    my_display.on('c');
+    my_display.on('g');
+    delay(1000);
+    my_display.off('f');
+    my_display.off('c');
+    my_display.off('g');
+    delay(1000);
+}
+```
+## Result:
+
+https://github.com/user-attachments/assets/3d129a7b-2f59-48b9-af93-503c9f6f79bf
+
 ## Conections
-![7-segments Display](media/display.jpg)   
+![7-segments Display](media/display.jpg)
