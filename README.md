@@ -47,6 +47,15 @@ void loop() {
 
     /* DISPLAYING THE CHARACTERS OF "Eduardo", WITH A 500-MILLISECOND DELAY BETWEEN EACH CHARACTER */
     my_display.display("Eduardo", 500);
-    
+
+    /* DISPLAYING A RAY */
+    my_display.on('f');
+    my_display.on('c');
+    my_display.on('g');
+    delay(500);
+    my_display.off('f');
+    my_display.off('c');
+    my_display.off('g');
+    delay(500);
 }
 ```
