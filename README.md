@@ -89,5 +89,5 @@ void loop() {
 
 https://github.com/user-attachments/assets/3d129a7b-2f59-48b9-af93-503c9f6f79bf
 
-## Conections
+## Connections
 ![7-segments Display](media/display.jpg)
