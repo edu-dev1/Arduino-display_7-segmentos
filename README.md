@@ -65,11 +65,13 @@ void loop() {
 #include <Arduino.h>
 #include <display.h>
 
-uint8_t segs[7] = {2, 3, 4, 5, 6, 7, 8};
-bool is_common_cathode = true;
-Display my_display(segs, is_common_cathode);
+Display my_display;
 
-void setup() {}
+void setup() {
+    uint8_t segs[7] = {2, 3, 4, 5, 6, 7, 8};
+    bool is_common_cathode = true;
+    my_display.init(segs, is_common_cathode);
+}
 
 void loop() {
     my_display.display("Eduardo", 500);
